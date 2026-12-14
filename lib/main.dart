@@ -7,6 +7,8 @@ import 'package:timezone/data/latest.dart' as tzdata;
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'audio_settings.dart';
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await NotificationService.init();
@@ -239,33 +241,38 @@ class _MyHomePageState extends State<MyHomePage> {
         title: Text(widget.title),
       ),
       body: Center(
-        child: Column(
-          mainAxisAlignment: .center,
-          children: [
-            Text(
-              formatted,
-              style: const TextStyle(fontSize: 48, fontWeight: FontWeight.bold),
-            ),
-            const SizedBox(height: 16),
-            FilledButton(
-              onPressed: () => showDialog(
-                context: context,
-                builder: (context) => SetCallTime(onSave: _addAlertTime),
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisAlignment: .center,
+            children: [
+              Text(
+                formatted,
+                style:
+                    const TextStyle(fontSize: 48, fontWeight: FontWeight.bold),
               ),
-              child: const Text('Set Fake Call Time'),
-            ),
-            const SizedBox(height: 16),
-            Wrap(
-              spacing: 8,
-              children: [
-                for (final t in sortedTimes)
-                  InputChip(
-                    label: Text(t),
-                    onDeleted: () => _removeAlertTime(t),
-                  ),
-              ],
-            ),
-          ],
+              const SizedBox(height: 16),
+              FilledButton(
+                onPressed: () => showDialog(
+                  context: context,
+                  builder: (context) => SetCallTime(onSave: _addAlertTime),
+                ),
+                child: const Text('Set Fake Call Time'),
+              ),
+              const SizedBox(height: 16),
+              Wrap(
+                spacing: 8,
+                children: [
+                  for (final t in sortedTimes)
+                    InputChip(
+                      label: Text(t),
+                      onDeleted: () => _removeAlertTime(t),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 24),
+              const AudioSettings(),
+            ],
+          ),
         ),
       ),
       floatingActionButton: FloatingActionButton(
