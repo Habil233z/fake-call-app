@@ -5,6 +5,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/timezone.dart' as tz;
 import 'package:timezone/data/latest.dart' as tzdata;
 import 'package:flutter_timezone/flutter_timezone.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -12,7 +13,6 @@ void main() async {
   runApp(const MyApp());
 }
 
-/// Formats a [TimeOfDay] as "HH:mm" (same format used by _alertTimes).
 String formatTimeOfDay(TimeOfDay t) =>
     '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
 
@@ -83,7 +83,6 @@ class NotificationService {
 class SetCallTime extends StatefulWidget {
   const SetCallTime({super.key, required this.onSave});
 
-  /// Called with the chosen time when the user presses "Save".
   final ValueChanged<TimeOfDay> onSave;
 
   @override
@@ -186,7 +185,7 @@ class _MyHomePageState extends State<MyHomePage> {
   late DateTime _now;
   Timer? _timer;
 
-  final Set<String> _alertTimes = {'14:42', '14:43'};
+  final Set<String> _alertTimes = {};
 
   final Set<String> _fired = {};
 
